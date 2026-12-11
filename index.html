@@ -199,6 +199,24 @@
         border: 1px solid rgba(255, 255, 255, 0.65);
       }
 
+      /* Decorative hero glows.
+         A radial-gradient reproduces a 64px Gaussian blur without making
+         WebKit allocate an oversized filter surface (element + 2 x 180px of
+         blur outset), which overran the mobile raster-tile budget and painted
+         the top-left tile solid black on iOS. */
+      .hero-glow {
+        border-radius: 9999px;
+        background-image: radial-gradient(
+          circle closest-side,
+          rgba(var(--glow), var(--glow-alpha)) 0%,
+          rgba(var(--glow), calc(var(--glow-alpha) * 0.95)) 31%,
+          rgba(var(--glow), calc(var(--glow-alpha) * 0.84)) 42%,
+          rgba(var(--glow), calc(var(--glow-alpha) * 0.5)) 61%,
+          rgba(var(--glow), calc(var(--glow-alpha) * 0.16)) 80%,
+          rgba(var(--glow), 0) 100%
+        );
+      }
+
       /* Soft dotted canvas, faded out toward the edges */
       .grid-fade {
         background-image: radial-gradient(
@@ -479,13 +497,16 @@
           aria-hidden="true"
         >
           <div
-            class="absolute -left-24 -top-40 h-[26rem] w-[26rem] rounded-full bg-brand-300/35 blur-3xl"
+            class="hero-glow absolute -left-[228px] -top-[292px] h-[42.5rem] w-[42.5rem]"
+            style="--glow: 165, 180, 252; --glow-alpha: 0.35"
           ></div>
           <div
-            class="absolute -right-32 -top-24 h-[30rem] w-[30rem] rounded-full bg-violet-300/30 blur-3xl"
+            class="hero-glow absolute -right-[228px] -top-[196px] h-[42.5rem] w-[42.5rem]"
+            style="--glow: 196, 181, 253; --glow-alpha: 0.3"
           ></div>
           <div
-            class="absolute -bottom-48 left-1/4 h-[26rem] w-[26rem] rounded-full bg-amber-200/45 blur-3xl"
+            class="hero-glow absolute -bottom-[324px] left-[calc(25%_-_132px)] h-[42.5rem] w-[42.5rem]"
+            style="--glow: 253, 230, 138; --glow-alpha: 0.45"
           ></div>
           <div class="absolute inset-0 grid-fade"></div>
         </div>
