@@ -646,7 +646,16 @@
             <div class="reveal" style="--reveal-delay: 120ms">
               <div class="relative mx-auto w-full max-w-md lg:max-w-lg">
                 <div
-                  class="pointer-events-none absolute -inset-5 rounded-[3rem] bg-gradient-to-tr from-brand-400/30 via-violet-400/25 to-amber-300/30 blur-3xl"
+                  class="pointer-events-none absolute -inset-[7rem]"
+                  style="
+                    background-image: radial-gradient(
+                      ellipse at center,
+                      rgba(129, 140, 248, 0.3) 0%,
+                      rgba(139, 92, 246, 0.22) 34%,
+                      rgba(252, 211, 77, 0.14) 62%,
+                      rgba(252, 211, 77, 0) 100%
+                    );
+                  "
                   aria-hidden="true"
                 ></div>
 
@@ -1574,10 +1583,12 @@
           aria-hidden="true"
         >
           <div
-            class="absolute -right-40 top-10 h-[24rem] w-[24rem] rounded-full bg-brand-200/40 blur-3xl"
+            class="hero-glow absolute -right-[340px] -top-[140px] h-[46.5rem] w-[46.5rem]"
+            style="--glow: 199, 210, 254; --glow-alpha: 0.4"
           ></div>
           <div
-            class="absolute -left-40 bottom-0 h-[22rem] w-[22rem] rounded-full bg-amber-200/40 blur-3xl"
+            class="hero-glow absolute -left-[340px] -bottom-[180px] h-[44.5rem] w-[44.5rem]"
+            style="--glow: 253, 230, 138; --glow-alpha: 0.4"
           ></div>
         </div>
 
